@@ -14,4 +14,9 @@
     <string name="list_empty">אין עדיין פריטים. הקישו על + כדי לדווח.</string>
     <string name="list_item_id">מזהה: %1$s</string>
     <string name="new_title">פריט חדש</string>
+    <string name="details_title">פרטי הפריט</string>
+    <string name="details_not_returned">עדיין לא הוחזר</string>
+    <string name="details_status">סטטוס</string>
+    <string name="item_gone">הפריט כבר לא קיים.</string>
+    <string name="action_edit">עריכה</string>
 </resources>

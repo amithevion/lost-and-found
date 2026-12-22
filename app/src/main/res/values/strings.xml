@@ -14,4 +14,9 @@
     <string name="list_empty">No items yet. Tap + to report one.</string>
     <string name="list_item_id">ID: %1$s</string>
     <string name="new_title">New item</string>
+    <string name="details_title">Item details</string>
+    <string name="details_not_returned">Not returned yet</string>
+    <string name="details_status">Status</string>
+    <string name="item_gone">This item no longer exists.</string>
+    <string name="action_edit">Edit</string>
 </resources>

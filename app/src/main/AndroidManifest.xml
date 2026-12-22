@@ -18,6 +18,9 @@
             android:name=".newitem.NewItemActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".details.ItemDetailsActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
