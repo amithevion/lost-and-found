@@ -2,4 +2,13 @@
 <resources>
     <string name="app_name">Lost &amp; Found</string>
     <string name="action_back">Back</string>
+    <string name="item_title">Title</string>
+    <string name="item_id">ID</string>
+    <string name="item_phone">Contact phone</string>
+    <string name="item_location">Location</string>
+    <string name="item_returned">Returned</string>
+    <string name="action_save">Save</string>
+    <string name="error_required">This field is required</string>
+    <string name="error_id_taken">Another item already has this ID</string>
+    <string name="error_phone">Enter a phone number, like 050-1234567</string>
 </resources>

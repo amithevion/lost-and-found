@@ -2,4 +2,13 @@
 <resources>
     <string name="app_name">אבידות ומציאות</string>
     <string name="action_back">חזרה</string>
+    <string name="item_title">כותרת</string>
+    <string name="item_id">מזהה</string>
+    <string name="item_phone">טלפון ליצירת קשר</string>
+    <string name="item_location">מיקום</string>
+    <string name="item_returned">הוחזר</string>
+    <string name="action_save">שמירה</string>
+    <string name="error_required">שדה חובה</string>
+    <string name="error_id_taken">המזהה כבר קיים בפריט אחר</string>
+    <string name="error_phone">יש להזין מספר טלפון, למשל 050-1234567</string>
 </resources>
