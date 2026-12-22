@@ -24,7 +24,7 @@ Versions only in gradle/libs.versions.toml.
 
 ## UI rules
 - Colours, type and shapes from MaterialTheme. Spacing from MaterialTheme.spacing.
-- Every string in resources, in English and Hebrew. Hebrew is in values-iw.
+- Every string in resources, in English and Hebrew. Hebrew is in values-he, as in lecture 4.
 - start/end, never left/right. Directional icons are autoMirrored.
 - No fixed height on text. Touch targets at least 48 dp.
 - Every component has @ThemePreviews.

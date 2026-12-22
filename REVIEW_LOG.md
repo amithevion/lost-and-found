@@ -15,14 +15,7 @@ What the agent got wrong in this assignment, how it was found and how it was fix
 - **Fix:** `FormErrors` is `Serializable`, like `ItemForm`.
 - **Rule:** CLAUDE.md, State rules: rememberSaveable holds only types a Bundle can hold.
 
-## 3 · Hebrew that never shows
-- **Generated:** the Hebrew strings in `res/values-he`.
-- **Why wrong:** Android looks Hebrew up by its old code, `iw`. The layout was mirrored, but every word stayed in English.
-- **Found by:** a screenshot of the list in Hebrew, and then the `LocaleFolder` warning of `./gradlew lintDebug`.
-- **Fix:** the folder is `res/values-iw`. The same screenshot now shows Hebrew.
-- **Rule:** CLAUDE.md, UI rules: Hebrew strings are in `values-iw`.
-
-## 4 · Code that was not taught in class
+## 3 · Code that was not taught in class
 - **Generated:** `launchMode="singleTop"`, `Modifier.semantics` and function references such as `::finish`.
 - **Why wrong:** the assignment asks for code the way it was taught, and we must be able to explain every line.
 - **Found by:** searching the lectures for each API in the code.
