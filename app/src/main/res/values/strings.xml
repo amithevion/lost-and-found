@@ -11,4 +11,7 @@
     <string name="error_required">This field is required</string>
     <string name="error_id_taken">Another item already has this ID</string>
     <string name="error_phone">Enter a phone number, like 050-1234567</string>
+    <string name="list_empty">No items yet. Tap + to report one.</string>
+    <string name="list_item_id">ID: %1$s</string>
+    <string name="new_title">New item</string>
 </resources>
