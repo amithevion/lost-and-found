@@ -5,7 +5,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class ItemFormTest {
-    private val form = SampleItems.bottle.toForm()
+    private val form = SampleItems.backpack.toForm()
 
     private fun phoneError(phone: String): FieldError? =
         when (val result = form.copy(phone = phone).validate { false }) {
@@ -15,13 +15,13 @@ class ItemFormTest {
 
     @Test
     fun `a full form gives the item`() {
-        assertEquals(FormResult.Valid(SampleItems.bottle), form.validate { false })
+        assertEquals(FormResult.Valid(SampleItems.backpack), form.validate { false })
     }
 
     @Test
     fun `spaces around the text are removed`() {
-        val spaced = form.copy(id = " 1001 ", title = " Blue water bottle ")
-        assertEquals(FormResult.Valid(SampleItems.bottle), spaced.validate { false })
+        val spaced = form.copy(id = " LF-1024 ", title = " Black backpack ")
+        assertEquals(FormResult.Valid(SampleItems.backpack), spaced.validate { false })
     }
 
     @Test
@@ -33,7 +33,7 @@ class ItemFormTest {
 
     @Test
     fun `a taken id is found even with spaces around it`() {
-        val result = form.copy(id = " 1002 ").validate { it == "1002" }
+        val result = form.copy(id = " LF-1025 ").validate { it == "LF-1025" }
         assertEquals(FormResult.Invalid(FormErrors(id = FieldError.IdTaken)), result)
     }
 

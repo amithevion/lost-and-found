@@ -5,6 +5,10 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import com.colman.lostandfound.EXTRA_ITEM_ID
 import com.colman.lostandfound.R
@@ -28,16 +32,22 @@ class EditItemActivity : ComponentActivity() {
                 if (original == null) {
                     ItemGoneScreen(onUp = { finish() })
                 } else {
+                    var showDeleteDialog by rememberSaveable { mutableStateOf(false) }
                     ItemFormScreen(
                         title = stringResource(R.string.edit_title),
                         initialForm = original.toForm(),
                         isIdTaken = { it != original.id && AppData.store.find(it) != null },
                         onSave = { save(original.id, it) },
-                        onUp = { finish() },
-                        extraActions = {
-                            DeleteItemButton(original.title, onDelete = { delete(original.id) })
-                        },
+                        onCancel = { finish() },
+                        onDelete = { showDeleteDialog = true },
                     )
+                    if (showDeleteDialog) {
+                        DeleteItemDialog(
+                            itemTitle = original.title,
+                            onConfirm = { delete(original.id) },
+                            onDismiss = { showDeleteDialog = false },
+                        )
+                    }
                 }
             }
         }

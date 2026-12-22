@@ -1,24 +1,36 @@
 package com.colman.lostandfound.model
 
 object SampleItems {
-    val bottle = Item(
-        id = "1001",
-        title = "Blue water bottle",
-        phone = "050-1234567",
+    val backpack = Item(
+        id = "LF-1024",
+        title = "Black backpack",
+        phone = "054-1234567",
         location = "Library, 2nd floor",
+        returned = true,
     )
-    val keys = Item(
-        id = "1002",
-        title = "Keys with a red tag",
-        phone = "052-7654321",
+    val airPods = Item(
+        id = "LF-1025",
+        title = "AirPods case",
+        phone = "050-7654321",
         location = "Cafeteria",
         returned = true,
     )
-    val charger = Item(
-        id = "1003",
-        title = "Black Lenovo laptop charger with a frayed cable",
-        phone = "+972 54 111 2222",
+    val studentCard = Item(
+        id = "LF-1026",
+        title = "Student card",
+        phone = "052-1112222",
         location = "Main lecture hall",
+        returned = true,
     )
-    val all = listOf(bottle, keys, charger)
+    val bottle = Item(
+        id = "LF-1027",
+        title = "Water bottle",
+        phone = "+972 54 333 4444",
+        location = "Gym",
+        returned = true,
+    )
+    val all = listOf(backpack, airPods, studentCard, bottle)
+
+    /** For the previews only: a title that does not fit in one line. */
+    val longTitle = airPods.copy(title = "Black Lenovo laptop charger with a frayed cable and a red tag")
 }

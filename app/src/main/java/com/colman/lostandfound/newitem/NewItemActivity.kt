@@ -25,7 +25,7 @@ class NewItemActivity : ComponentActivity() {
                         AppData.store.add(item)
                         finish()
                     },
-                    onUp = { finish() },
+                    onCancel = { finish() },
                 )
             }
         }

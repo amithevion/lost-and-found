@@ -13,7 +13,8 @@ An item has an id, a title, a contact phone, a location and a returned status.
 ## Decisions
 - Each screen is its own Activity, opened with an `Intent` that carries the item's id, never the item.
 - The data is one in-memory `ItemStore` shared by the four Activities. It is gone when the app closes. It holds no `Context`.
-- The app starts with three sample items.
+- The app starts with four sample items.
+- The layout follows the four-screen wireframe in the assignment.
 - English and Hebrew. What the user typed stays as typed.
 
 ## Acceptance

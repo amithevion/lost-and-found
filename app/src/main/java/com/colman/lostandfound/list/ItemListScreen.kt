@@ -1,8 +1,11 @@
 package com.colman.lostandfound.list
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
@@ -37,7 +40,7 @@ fun ItemListScreen(
     modifier: Modifier = Modifier,
 ) {
     ScreenScaffold(
-        title = stringResource(R.string.app_name),
+        title = stringResource(R.string.list_title),
         modifier = modifier,
         floatingActionButton = {
             FloatingActionButton(onClick = onNewItem) {
@@ -55,27 +58,30 @@ fun ItemListScreen(
                 style = MaterialTheme.typography.bodyLarge,
             )
         } else {
-            val spacing = MaterialTheme.spacing
-            LazyColumn(
-                modifier = Modifier.widthIn(max = ContentMaxWidth).fillMaxSize(),
-                contentPadding = PaddingValues(
-                    start = spacing.l,
-                    top = spacing.s,
-                    end = spacing.l,
-                    bottom = FabSpace,
-                ),
-                verticalArrangement = Arrangement.spacedBy(spacing.s),
-            ) {
+            LazyColumn(Modifier.widthIn(max = ContentMaxWidth).fillMaxSize()) {
                 items(items, key = { it.id }) { item ->
                     ItemRow(
                         item = item,
                         onClick = { onItemClick(item.id) },
                         onReturnedChange = { onReturnedChange(item.id, it) },
                     )
+                    RowLine()
                 }
+                item { Spacer(Modifier.height(FabSpace)) }
             }
         }
     }
+}
+
+/** The thin line between two rows. */
+@Composable
+private fun RowLine() {
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .height(1.dp)
+            .background(MaterialTheme.colorScheme.outline),
+    )
 }
 
 @ThemePreviews

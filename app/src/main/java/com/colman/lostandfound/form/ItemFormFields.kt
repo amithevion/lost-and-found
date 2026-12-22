@@ -3,23 +3,23 @@ package com.colman.lostandfound.form
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import com.colman.lostandfound.R
+import com.colman.lostandfound.ui.ItemPicture
 import com.colman.lostandfound.ui.ThemePreviews
 import com.colman.lostandfound.ui.theme.LostAndFoundTheme
 import com.colman.lostandfound.ui.theme.spacing
 
-/** The five fields that the new item and edit item screens share. */
+/** The picture and the five fields that the new item and edit item screens share. */
 @Composable
 fun ItemFormFields(
     form: ItemForm,
@@ -28,6 +28,7 @@ fun ItemFormFields(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.s)) {
+        ItemPicture()
         FormTextField(
             value = form.title,
             label = stringResource(R.string.item_title),
@@ -71,16 +72,21 @@ private fun FormTextField(
     onValueChange: (String) -> Unit,
     keyboardType: KeyboardType = KeyboardType.Text,
 ) {
-    OutlinedTextField(
-        value = value,
-        onValueChange = onValueChange,
-        modifier = Modifier.fillMaxWidth(),
-        label = { Text(label) },
-        isError = error != null,
-        supportingText = { if (error != null) Text(errorText(error)) },
-        keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
-        singleLine = true,
-    )
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.s),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(label)
+        TextField(
+            value = value,
+            onValueChange = onValueChange,
+            modifier = Modifier.weight(1f),
+            isError = error != null,
+            supportingText = if (error == null) null else { { Text(errorText(error)) } },
+            keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
+            singleLine = true,
+        )
+    }
 }
 
 @Composable
@@ -95,7 +101,7 @@ private fun errorText(error: FieldError): String = when (error) {
 private fun ItemFormFieldsPreview() {
     LostAndFoundTheme {
         ItemFormFields(
-            form = ItemForm(id = "1001", title = "Blue water bottle", phone = "12"),
+            form = ItemForm(id = "LF-1024", title = "Black backpack", phone = "12"),
             errors = FormErrors(
                 id = FieldError.IdTaken,
                 phone = FieldError.InvalidPhone,
