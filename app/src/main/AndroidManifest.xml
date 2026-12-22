@@ -21,6 +21,10 @@
         <activity
             android:name=".details.ItemDetailsActivity"
             android:exported="false" />
+        <activity
+            android:name=".edit.EditItemActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

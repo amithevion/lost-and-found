@@ -19,4 +19,9 @@
     <string name="details_status">Status</string>
     <string name="item_gone">This item no longer exists.</string>
     <string name="action_edit">Edit</string>
+    <string name="edit_title">Edit item</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="edit_delete_title">Delete this item?</string>
+    <string name="edit_delete_message">%1$s will be deleted. This cannot be undone.</string>
 </resources>
