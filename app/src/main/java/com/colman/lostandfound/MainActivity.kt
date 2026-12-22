@@ -1,11 +1,13 @@
 package com.colman.lostandfound
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.colman.lostandfound.list.ItemListScreen
 import com.colman.lostandfound.model.AppData
+import com.colman.lostandfound.newitem.NewItemActivity
 import com.colman.lostandfound.ui.theme.LostAndFoundTheme
 
 class MainActivity : ComponentActivity() {
@@ -18,7 +20,7 @@ class MainActivity : ComponentActivity() {
                     items = AppData.store.items,
                     onItemClick = {},
                     onReturnedChange = { id, returned -> AppData.store.setReturned(id, returned) },
-                    onNewItem = {},
+                    onNewItem = { startActivity(Intent(this, NewItemActivity::class.java)) },
                 )
             }
         }
