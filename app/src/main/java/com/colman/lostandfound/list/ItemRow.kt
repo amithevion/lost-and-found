@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -15,7 +16,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import com.colman.lostandfound.model.Item
 import com.colman.lostandfound.model.SampleItems
 import com.colman.lostandfound.ui.ItemPicture
-import com.colman.lostandfound.ui.ReturnedCheckbox
 import com.colman.lostandfound.ui.ThemePreviews
 import com.colman.lostandfound.ui.theme.LostAndFoundTheme
 import com.colman.lostandfound.ui.theme.spacing
@@ -44,19 +44,19 @@ fun ItemRow(
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.xs)) {
             Text(
                 text = item.title,
-                style = MaterialTheme.typography.titleMedium,
+                style = MaterialTheme.typography.titleLarge,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = item.id,
                 style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = MaterialTheme.colorScheme.secondary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
         }
-        ReturnedCheckbox(checked = item.returned, onCheckedChange = onReturnedChange)
+        Checkbox(checked = item.returned, onCheckedChange = onReturnedChange)
     }
 }
 

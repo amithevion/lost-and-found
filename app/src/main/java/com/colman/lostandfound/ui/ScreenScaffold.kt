@@ -10,7 +10,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,11 +48,9 @@ fun ScreenScaffold(
                         painterResource(R.drawable.ic_more),
                         contentDescription = null,
                         modifier = Modifier.padding(MaterialTheme.spacing.m),
+                        tint = MaterialTheme.colorScheme.secondary,
                     )
                 },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                ),
             )
         },
         floatingActionButton = floatingActionButton,

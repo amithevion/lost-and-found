@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,7 +22,6 @@ import com.colman.lostandfound.model.Item
 import com.colman.lostandfound.model.SampleItems
 import com.colman.lostandfound.ui.ActionButton
 import com.colman.lostandfound.ui.ItemPicture
-import com.colman.lostandfound.ui.ReturnedCheckbox
 import com.colman.lostandfound.ui.ScreenScaffold
 import com.colman.lostandfound.ui.ThemePreviews
 import com.colman.lostandfound.ui.theme.ContentMaxWidth
@@ -66,7 +66,7 @@ fun ItemDetailsScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     // null: this screen only shows the status. It changes in the list or in edit.
-                    ReturnedCheckbox(checked = item.returned, onCheckedChange = null)
+                    Checkbox(checked = item.returned, onCheckedChange = null)
                     Text(stringResource(R.string.item_returned))
                 }
             }

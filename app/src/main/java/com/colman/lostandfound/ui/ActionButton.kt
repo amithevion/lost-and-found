@@ -2,8 +2,7 @@ package com.colman.lostandfound.ui
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -18,14 +17,10 @@ import com.colman.lostandfound.ui.theme.spacing
  */
 @Composable
 fun ActionButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    Button(
+    FilledTonalButton(
         onClick = onClick,
         modifier = modifier.heightIn(min = 48.dp),
         shape = MaterialTheme.shapes.small,
-        colors = ButtonDefaults.buttonColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-            contentColor = MaterialTheme.colorScheme.onSurface,
-        ),
         contentPadding = PaddingValues(MaterialTheme.spacing.s),
     ) {
         Text(text)

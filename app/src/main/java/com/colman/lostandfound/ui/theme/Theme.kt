@@ -13,7 +13,6 @@ fun LostAndFoundTheme(
     CompositionLocalProvider(LocalSpacing provides Spacing()) {
         MaterialTheme(
             colorScheme = if (darkTheme) DarkColors else LightColors,
-            typography = AppTypography,
             content = content,
         )
     }

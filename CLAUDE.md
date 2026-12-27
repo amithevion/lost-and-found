@@ -24,7 +24,7 @@ Versions only in gradle/libs.versions.toml. Build after every version change.
 - Never keep an Activity, Context or View in an object.
 
 ## UI rules
-- The wireframe decides the look. Its colours and text sizes live only in ui/theme/.
+- The wireframe decides the look. Its colours live only in ui/theme/.
 - Colours, type and shapes from MaterialTheme only. Spacing from MaterialTheme.spacing.
 - Every string in resources, in English and Hebrew. Hebrew is in values-he.
 - start/end, never left/right. Directional icons are autoMirrored.

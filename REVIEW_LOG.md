@@ -26,5 +26,5 @@ What the agent got wrong in this assignment, how it was found and how it was fix
 - **Generated:** the default Material look: turquoise round buttons, filled text fields and a top bar with no grey, no menu dots and no back arrow on the list.
 - **Why wrong:** the assignment shows four screens, and ours looked different.
 - **Found by:** comparing the screenshots with the wireframe.
-- **Fix:** the wireframe's colours and text sizes are in `ui/theme/`, and the fields, buttons and top bar follow it.
+- **Fix:** the wireframe's colours are in `ui/theme/`, and the fields, buttons and top bar follow it.
 - **Rule:** CLAUDE.md, UI rules: the wireframe decides the look.
