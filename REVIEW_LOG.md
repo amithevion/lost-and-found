@@ -15,21 +15,14 @@ What the agent got wrong in this assignment, how it was found and how it was fix
 - **Fix:** `FormErrors` is `Serializable`, like `ItemForm`.
 - **Rule:** CLAUDE.md, State rules: rememberSaveable holds only types a Bundle can hold.
 
-## 3 · Code that was not taught in class
-- **Generated:** `launchMode="singleTop"`, `Modifier.semantics` and function references such as `::finish`.
-- **Why wrong:** the assignment asks for code the way it was taught, and we must be able to explain every line.
-- **Found by:** searching the lectures for each API in the code.
-- **Fix:** removed the first two, and replaced the references with lambdas.
-- **Rule:** CLAUDE.md, Never: APIs that the lectures do not use, without asking first.
-
-## 4 · Buttons that break a word in two
+## 3 · Buttons that break a word in two
 - **Generated:** three `FilledTonalButton`s in one row on Edit item, with their default padding.
 - **Why wrong:** on a 320 dp phone and at font size 200% the buttons said "CANC / EL" and "DELET / E".
 - **Found by:** screenshots of Edit item at 320 dp and at 200%.
 - **Fix:** `ActionButton`, with `contentPadding` of 8 dp instead of the default.
 - **Rule:** CLAUDE.md, UI rules: no word breaks at font size 200% or on a 320 dp phone.
 
-## 5 · Screens that only resembled the wireframe
+## 4 · Screens that only resembled the wireframe
 - **Generated:** the default Material look: turquoise round buttons, filled text fields and a top bar with no grey, no menu dots and no back arrow on the list.
 - **Why wrong:** the assignment shows four screens, and ours looked different.
 - **Found by:** comparing the screenshots with the wireframe.
