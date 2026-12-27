@@ -6,9 +6,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -16,14 +18,15 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.colman.lostandfound.R
 import com.colman.lostandfound.ui.theme.LostAndFoundTheme
+import com.colman.lostandfound.ui.theme.spacing
 
-/** The frame of every screen: a top bar, an optional Up arrow and centred content. */
+/** The frame of every screen: a top bar, a back arrow and centred content. */
 @OptIn(ExperimentalMaterial3Api::class) // TopAppBar
 @Composable
 fun ScreenScaffold(
     title: String,
+    onUp: () -> Unit,
     modifier: Modifier = Modifier,
-    onUp: (() -> Unit)? = null,
     floatingActionButton: @Composable () -> Unit = {},
     content: @Composable () -> Unit,
 ) {
@@ -33,15 +36,24 @@ fun ScreenScaffold(
             TopAppBar(
                 title = { Text(title) },
                 navigationIcon = {
-                    if (onUp != null) {
-                        IconButton(onClick = onUp) {
-                            Icon(
-                                painterResource(R.drawable.ic_arrow_back),
-                                contentDescription = stringResource(R.string.action_back),
-                            )
-                        }
+                    IconButton(onClick = onUp) {
+                        Icon(
+                            painterResource(R.drawable.ic_arrow_back),
+                            contentDescription = stringResource(R.string.action_back),
+                        )
                     }
                 },
+                // Only drawn, as in the wireframe. The app has no menu, so it is not a button.
+                actions = {
+                    Icon(
+                        painterResource(R.drawable.ic_more),
+                        contentDescription = null,
+                        modifier = Modifier.padding(MaterialTheme.spacing.m),
+                    )
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                ),
             )
         },
         floatingActionButton = floatingActionButton,

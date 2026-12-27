@@ -7,10 +7,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -37,13 +39,22 @@ fun ItemListScreen(
     onItemClick: (String) -> Unit,
     onReturnedChange: (String, Boolean) -> Unit,
     onNewItem: () -> Unit,
+    onUp: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     ScreenScaffold(
         title = stringResource(R.string.list_title),
+        onUp = onUp,
         modifier = modifier,
         floatingActionButton = {
-            FloatingActionButton(onClick = onNewItem) {
+            FloatingActionButton(
+                onClick = onNewItem,
+                modifier = Modifier.size(48.dp),
+                shape = MaterialTheme.shapes.small,
+                containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                contentColor = MaterialTheme.colorScheme.onSurface,
+                elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp),
+            ) {
                 Icon(
                     painterResource(R.drawable.ic_add),
                     contentDescription = stringResource(R.string.new_title),
@@ -88,7 +99,13 @@ private fun RowLine() {
 @Composable
 private fun ItemListScreenPreview() {
     LostAndFoundTheme {
-        ItemListScreen(SampleItems.all, onItemClick = {}, onReturnedChange = { _, _ -> }, onNewItem = {})
+        ItemListScreen(
+            items = SampleItems.all,
+            onItemClick = {},
+            onReturnedChange = { _, _ -> },
+            onNewItem = {},
+            onUp = {},
+        )
     }
 }
 
@@ -96,6 +113,12 @@ private fun ItemListScreenPreview() {
 @Composable
 private fun EmptyItemListScreenPreview() {
     LostAndFoundTheme {
-        ItemListScreen(emptyList(), onItemClick = {}, onReturnedChange = { _, _ -> }, onNewItem = {})
+        ItemListScreen(
+            items = emptyList(),
+            onItemClick = {},
+            onReturnedChange = { _, _ -> },
+            onNewItem = {},
+            onUp = {},
+        )
     }
 }

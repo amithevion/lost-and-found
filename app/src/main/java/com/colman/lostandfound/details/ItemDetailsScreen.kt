@@ -9,23 +9,26 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import com.colman.lostandfound.R
 import com.colman.lostandfound.model.Item
 import com.colman.lostandfound.model.SampleItems
+import com.colman.lostandfound.ui.ActionButton
 import com.colman.lostandfound.ui.ItemPicture
+import com.colman.lostandfound.ui.ReturnedCheckbox
 import com.colman.lostandfound.ui.ScreenScaffold
 import com.colman.lostandfound.ui.ThemePreviews
 import com.colman.lostandfound.ui.theme.ContentMaxWidth
 import com.colman.lostandfound.ui.theme.LostAndFoundTheme
 import com.colman.lostandfound.ui.theme.spacing
+
+private val EditButtonMinWidth = 160.dp
 
 @Composable
 fun ItemDetailsScreen(
@@ -42,16 +45,15 @@ fun ItemDetailsScreen(
         Column(
             modifier = Modifier
                 .widthIn(max = ContentMaxWidth)
-                .fillMaxSize()
-                .padding(MaterialTheme.spacing.l),
-            verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.m),
+                .fillMaxSize(),
         ) {
             // weight(1f) gives the fields all the height that is left, so Edit stays at the bottom.
             Column(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
-                    .verticalScroll(rememberScrollState()),
+                    .verticalScroll(rememberScrollState())
+                    .padding(MaterialTheme.spacing.l),
                 verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.m),
             ) {
                 ItemPicture()
@@ -64,12 +66,19 @@ fun ItemDetailsScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     // null: this screen only shows the status. It changes in the list or in edit.
-                    Checkbox(checked = item.returned, onCheckedChange = null)
+                    ReturnedCheckbox(checked = item.returned, onCheckedChange = null)
                     Text(stringResource(R.string.item_returned))
                 }
             }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                FilledTonalButton(onClick = onEdit) { Text(stringResource(R.string.action_edit)) }
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(MaterialTheme.spacing.s),
+                horizontalArrangement = Arrangement.End,
+            ) {
+                ActionButton(
+                    text = stringResource(R.string.action_edit),
+                    onClick = onEdit,
+                    modifier = Modifier.widthIn(min = EditButtonMinWidth),
+                )
             }
         }
     }

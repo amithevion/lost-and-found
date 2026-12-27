@@ -15,7 +15,7 @@ fun ItemPicture(modifier: Modifier = Modifier) {
     Image(
         painterResource(R.drawable.item_picture),
         contentDescription = null,
-        modifier = modifier.size(64.dp),
+        modifier = modifier.size(60.dp),
     )
 }
 

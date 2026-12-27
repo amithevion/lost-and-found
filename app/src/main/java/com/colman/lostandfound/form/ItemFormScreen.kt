@@ -2,7 +2,6 @@ package com.colman.lostandfound.form
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -11,9 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -23,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.colman.lostandfound.R
 import com.colman.lostandfound.model.Item
+import com.colman.lostandfound.ui.ActionButton
 import com.colman.lostandfound.ui.ScreenScaffold
 import com.colman.lostandfound.ui.ThemePreviews
 import com.colman.lostandfound.ui.theme.ContentMaxWidth
@@ -51,26 +49,27 @@ fun ItemFormScreen(
             modifier = Modifier
                 .widthIn(max = ContentMaxWidth)
                 .fillMaxSize()
-                .imePadding()
-                .padding(MaterialTheme.spacing.l),
-            verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.m),
+                .imePadding(),
         ) {
             // weight(1f) gives the fields all the height that is left, so the buttons stay at the bottom.
             ItemFormFields(
                 form = form,
                 errors = errors,
                 onFormChange = { form = it },
-                modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()),
+                modifier = Modifier
+                    .weight(1f)
+                    .verticalScroll(rememberScrollState())
+                    .padding(MaterialTheme.spacing.l),
             )
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().padding(MaterialTheme.spacing.s),
                 horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.s),
             ) {
-                FormButton(stringResource(R.string.action_cancel), onCancel, Modifier.weight(1f))
+                ActionButton(stringResource(R.string.action_cancel), onCancel, Modifier.weight(1f))
                 if (onDelete != null) {
-                    FormButton(stringResource(R.string.action_delete), onDelete, Modifier.weight(1f))
+                    ActionButton(stringResource(R.string.action_delete), onDelete, Modifier.weight(1f))
                 }
-                FormButton(
+                ActionButton(
                     text = stringResource(R.string.action_save),
                     onClick = {
                         when (val result = form.validate(isIdTaken)) {
@@ -82,18 +81,6 @@ fun ItemFormScreen(
                 )
             }
         }
-    }
-}
-
-/** Has less padding than usual, so that three words fit in a row on a small phone and at font size 200%. */
-@Composable
-private fun FormButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    FilledTonalButton(
-        onClick = onClick,
-        modifier = modifier,
-        contentPadding = PaddingValues(MaterialTheme.spacing.s),
-    ) {
-        Text(text)
     }
 }
 

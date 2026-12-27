@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -16,6 +15,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import com.colman.lostandfound.model.Item
 import com.colman.lostandfound.model.SampleItems
 import com.colman.lostandfound.ui.ItemPicture
+import com.colman.lostandfound.ui.ReturnedCheckbox
 import com.colman.lostandfound.ui.ThemePreviews
 import com.colman.lostandfound.ui.theme.LostAndFoundTheme
 import com.colman.lostandfound.ui.theme.spacing
@@ -32,12 +32,16 @@ fun ItemRow(
         modifier = modifier
             .fillMaxWidth()
             .clickable { onClick() }
-            .padding(MaterialTheme.spacing.s),
+            .padding(
+                start = MaterialTheme.spacing.s,
+                top = MaterialTheme.spacing.m,
+                bottom = MaterialTheme.spacing.m,
+            ),
         horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.m),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         ItemPicture()
-        Column(Modifier.weight(1f)) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.xs)) {
             Text(
                 text = item.title,
                 style = MaterialTheme.typography.titleMedium,
@@ -46,13 +50,13 @@ fun ItemRow(
             )
             Text(
                 text = item.id,
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
         }
-        Checkbox(checked = item.returned, onCheckedChange = onReturnedChange)
+        ReturnedCheckbox(checked = item.returned, onCheckedChange = onReturnedChange)
     }
 }
 
