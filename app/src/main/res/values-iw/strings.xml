@@ -18,7 +18,8 @@
     <string name="list_empty">אין עדיין פריטים. הקישו על + כדי לדווח.</string>
     <string name="new_title">פריט חדש</string>
     <string name="details_title">פרטי הפריט</string>
-    <string name="details_field">%1$s: %2$s</string>
+    <!-- \u2068 and \u2069 keep the direction of the value, so that +972 54 333 4444 is not reversed. -->
+    <string name="details_field">%1$s: \u2068%2$s\u2069</string>
     <string name="item_gone">הפריט כבר לא קיים.</string>
     <string name="edit_title">עריכת פריט</string>
     <string name="edit_delete_title">למחוק את הפריט?</string>

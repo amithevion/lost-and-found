@@ -4,13 +4,16 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextDirection
 import com.colman.lostandfound.R
 import com.colman.lostandfound.ui.ItemPicture
 import com.colman.lostandfound.ui.ThemePreviews
@@ -44,6 +47,8 @@ fun ItemFormFields(
             error = errors.phone,
             onValueChange = { onFormChange(form.copy(phone = it)) },
             keyboardType = KeyboardType.Phone,
+            // A phone number is read from left to right in Hebrew too.
+            textStyle = LocalTextStyle.current.copy(textDirection = TextDirection.Ltr),
         )
         FormTextField(
             value = form.location,
@@ -69,6 +74,7 @@ private fun FormTextField(
     error: FieldError?,
     onValueChange: (String) -> Unit,
     keyboardType: KeyboardType = KeyboardType.Text,
+    textStyle: TextStyle = LocalTextStyle.current,
 ) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(label)
@@ -76,6 +82,7 @@ private fun FormTextField(
             value = value,
             onValueChange = onValueChange,
             modifier = Modifier.weight(1f),
+            textStyle = textStyle,
             isError = error != null,
             supportingText = if (error == null) null else { { Text(errorText(error)) } },
             keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
