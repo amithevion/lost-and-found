@@ -14,6 +14,7 @@
     <string name="error_required">שדה חובה</string>
     <string name="error_id_taken">המזהה כבר קיים בפריט אחר</string>
     <string name="error_phone">יש להזין מספר טלפון, למשל 054-1234567</string>
+    <string name="error_not_saved">הפריט לא נשמר. כדאי לבדוק את המזהה ולנסות שוב.</string>
     <string name="list_title">רשימת פריטים</string>
     <string name="list_empty">אין עדיין פריטים. הקישו על + כדי לדווח.</string>
     <string name="new_title">פריט חדש</string>

@@ -2,6 +2,7 @@ package com.colman.lostandfound.edit
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -54,9 +55,12 @@ class EditItemActivity : ComponentActivity() {
     }
 
     private fun save(originalId: String, item: Item) {
-        AppData.store.update(originalId, item)
-        setResult(RESULT_OK, Intent().putExtra(EXTRA_ITEM_ID, item.id))
-        finish()
+        if (AppData.store.update(originalId, item)) {
+            setResult(RESULT_OK, Intent().putExtra(EXTRA_ITEM_ID, item.id))
+            finish()
+        } else {
+            Toast.makeText(this, R.string.error_not_saved, Toast.LENGTH_SHORT).show()
+        }
     }
 
     private fun delete(id: String) {
