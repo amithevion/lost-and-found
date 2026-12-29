@@ -12,6 +12,9 @@ import com.colman.lostandfound.newitem.NewItemActivity
 import com.colman.lostandfound.ui.theme.LostAndFoundTheme
 
 class MainActivity : ComponentActivity() {
+    /** True from the first tap until this screen is back, so that a double tap opens one screen. */
+    private var isOpening = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -21,15 +24,26 @@ class MainActivity : ComponentActivity() {
                     items = AppData.store.items,
                     onItemClick = { id -> openDetails(id) },
                     onReturnedChange = { id, returned -> AppData.store.setReturned(id, returned) },
-                    onNewItem = { startActivity(Intent(this, NewItemActivity::class.java)) },
+                    onNewItem = { open(Intent(this, NewItemActivity::class.java)) },
                     onUp = { finish() },
                 )
             }
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        isOpening = false
+    }
+
     private fun openDetails(id: String) {
         val intent = Intent(this, ItemDetailsActivity::class.java)
-        startActivity(intent.putExtra(EXTRA_ITEM_ID, id))
+        open(intent.putExtra(EXTRA_ITEM_ID, id))
+    }
+
+    private fun open(intent: Intent) {
+        if (isOpening) return
+        isOpening = true
+        startActivity(intent)
     }
 }

@@ -20,6 +20,9 @@ import com.colman.lostandfound.ui.ItemGoneScreen
 import com.colman.lostandfound.ui.theme.LostAndFoundTheme
 
 class ItemDetailsActivity : ComponentActivity() {
+    /** True from the first tap on Edit until this screen is back, so that a double tap opens one. */
+    private var isOpening = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -44,13 +47,21 @@ class ItemDetailsActivity : ComponentActivity() {
                     ItemDetailsScreen(
                         item = item,
                         onEdit = {
-                            val intent = Intent(this, EditItemActivity::class.java)
-                            editItem.launch(intent.putExtra(EXTRA_ITEM_ID, item.id))
+                            if (!isOpening) {
+                                isOpening = true
+                                val intent = Intent(this, EditItemActivity::class.java)
+                                editItem.launch(intent.putExtra(EXTRA_ITEM_ID, item.id))
+                            }
                         },
                         onUp = { finish() },
                     )
                 }
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        isOpening = false
     }
 }
