@@ -26,7 +26,7 @@ Versions only in gradle/libs.versions.toml. Build after every version change.
 ## UI rules
 - The wireframe decides the look. Its colours live only in ui/theme/.
 - Colours, type and shapes from MaterialTheme only. Spacing from MaterialTheme.spacing.
-- Every string in resources, in English and Hebrew. Hebrew is in values-he.
+- Every string in resources, in English and Hebrew. Hebrew is in values-he, with the same copy in values-iw, because Android looks Hebrew up by its old code.
 - start/end, never left/right. Directional icons are autoMirrored.
 - No fixed height on text. No word breaks at font size 200% or on a 320 dp phone.
 - Size, clickable, then padding. Touch targets at least 48 dp.
