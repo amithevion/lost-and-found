@@ -10,10 +10,13 @@ import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.LayoutDirection
 import com.colman.lostandfound.R
 import com.colman.lostandfound.ui.ItemPicture
 import com.colman.lostandfound.ui.ThemePreviews
@@ -47,8 +50,7 @@ fun ItemFormFields(
             error = errors.phone,
             onValueChange = { onFormChange(form.copy(phone = it)) },
             keyboardType = KeyboardType.Phone,
-            // A phone number is read from left to right in Hebrew too.
-            textStyle = LocalTextStyle.current.copy(textDirection = TextDirection.Ltr),
+            textStyle = phoneTextStyle(),
         )
         FormTextField(
             value = form.location,
@@ -64,6 +66,19 @@ fun ItemFormFields(
             Text(stringResource(R.string.item_returned))
         }
     }
+}
+
+/**
+ * A phone number is read from left to right in Hebrew too. Its end is then the right side, where
+ * the other Hebrew fields start.
+ */
+@Composable
+private fun phoneTextStyle(): TextStyle {
+    val isHebrew = LocalLayoutDirection.current == LayoutDirection.Rtl
+    return LocalTextStyle.current.copy(
+        textDirection = TextDirection.Ltr,
+        textAlign = if (isHebrew) TextAlign.End else TextAlign.Start,
+    )
 }
 
 /** A label, and beside it a text field with a line under it. */
