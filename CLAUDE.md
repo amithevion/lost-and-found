@@ -15,6 +15,7 @@ Versions only in gradle/libs.versions.toml. Build after every version change.
 - The data is one in-memory ItemStore that the four Activities share.
 - The Activity handles intents, results and the store. The screen composable gets values and lambdas.
 - Never navigate or finish() in a composable body, only in event handlers.
+- A double tap opens a screen only once.
 
 ## Kotlin rules
 - No `!!`. Handle the null or change the type.
