@@ -66,7 +66,10 @@ fun ItemFormScreen(
             ItemFormFields(
                 form = form,
                 errors = errors,
-                onFormChange = { form = it },
+                onFormChange = {
+                    errors = errors.afterChange(form, it)
+                    form = it
+                },
                 modifier = Modifier.padding(MaterialTheme.spacing.l),
             )
             Row(

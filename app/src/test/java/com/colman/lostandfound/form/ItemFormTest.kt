@@ -38,6 +38,15 @@ class ItemFormTest {
     }
 
     @Test
+    fun `a changed field loses its error and the others keep theirs`() {
+        val errors = FormErrors(phone = FieldError.InvalidPhone, location = FieldError.Required)
+        assertEquals(
+            FormErrors(location = FieldError.Required),
+            errors.afterChange(form, form.copy(phone = "0542312719")),
+        )
+    }
+
+    @Test
     fun `phone numbers`() {
         assertEquals(null, phoneError("0501234567"))
         assertEquals(null, phoneError("03-555-5555"))

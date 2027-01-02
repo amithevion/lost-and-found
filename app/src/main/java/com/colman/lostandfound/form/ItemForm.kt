@@ -21,6 +21,14 @@ data class FormErrors(
     val location: FieldError? = null,
 ) : Serializable
 
+/** The errors without those of the fields that the user changed: they are checked again on Save. */
+fun FormErrors.afterChange(old: ItemForm, new: ItemForm) = FormErrors(
+    id = if (new.id == old.id) id else null,
+    title = if (new.title == old.title) title else null,
+    phone = if (new.phone == old.phone) phone else null,
+    location = if (new.location == old.location) location else null,
+)
+
 sealed interface FormResult {
     data class Valid(val item: Item) : FormResult
     data class Invalid(val errors: FormErrors) : FormResult
