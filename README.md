@@ -3,7 +3,7 @@
 A simple lost and found board for Android, built with Kotlin and Jetpack Compose.
 Assignment 2 in Mobile Application Development, Colman College, by Amit and Lihi.
 
-**Screen recording:** [2.5 minute demo](https://drive.google.com/file/d/18vSoP308UnLz4wisvmApafaJEI7UFqft/view)
+**Screen recording:** [2 minute demo](https://drive.google.com/file/d/1rI4abxmECmnlWkfY2zcErzRsqbY53wY9/view)
 
 ## Screens
 - **Items list:** every item, with a checkbox for its returned status.
