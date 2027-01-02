@@ -17,9 +17,9 @@ What the agent got wrong in this assignment, how it was found and how it was fix
 
 ## 3 · Hebrew that stayed in English
 - **Generated:** the Hebrew strings only in `res/values-he`.
-- **Why wrong:** the layout was mirrored, but every word stayed in English, because Android looks Hebrew up by its old code, `iw`.
+- **Why wrong:** the layout was mirrored, but every word stayed in English on the emulators we tested, Android 13 and 17.
 - **Found by:** running the app on the emulator in Hebrew.
-- **Fix:** the same strings are also in `res/values-iw`.
+- **Fix:** the same strings are also in `res/values-iw` (`iw` is the old code for Hebrew). With this copy the words showed in Hebrew on both emulators.
 - **Rule:** CLAUDE.md, UI rules: Hebrew is in values-he, with the same copy in values-iw.
 
 ## 4 · Library versions that do not fit the SDK
