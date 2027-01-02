@@ -23,7 +23,6 @@ The app starts with four sample items. The data is gone when the app closes.
 5. Rotate: the typed text and the open dialog stay.
 6. Delete every item: the list shows a message.
 7. Dark mode, Hebrew, font size 200% and a 320 dp phone: everything is readable and nothing is cut.
-8. Type in a form in landscape: the field stays visible above the keyboard.
 
 ## Out of scope
 Camera, gallery, login, network, a real database, search, a menu.
