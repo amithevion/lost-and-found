@@ -49,7 +49,6 @@ Versions only in gradle/libs.versions.toml. Build after every version change.
 ## Done means
 - it builds, the tests pass and you ran it
 - you listed every file you changed
-- you listed every API that the lectures do not use
 
 ## When unsure
 Ask. Do not guess.

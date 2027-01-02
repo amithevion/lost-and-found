@@ -32,5 +32,3 @@ From a terminal:
 - [SPEC.md](SPEC.md): what we built.
 - [CLAUDE.md](CLAUDE.md): the rules for the AI agent.
 - [REVIEW_LOG.md](REVIEW_LOG.md): what the agent got wrong.
-
-The code was written with Claude Code.
