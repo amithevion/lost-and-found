@@ -10,7 +10,7 @@ An item has a title, an id, a contact phone, a location and a returned status.
 2. **New item:** a form with all the fields. Every item uses the same static picture.
 3. **Item details:** all the fields of the selected item, and an Edit button.
 4. **Edit item:** change any field, including the id, or delete the item after a confirmation.
-5. **Look:** the four screens follow the wireframe in the assignment. Its menu dots are only drawn, because the app has no menu.
+5. **Look:** the four screens follow the wireframe in the assignment. Its menu dots are left out, because the app has no menu.
 6. **Languages:** English and Hebrew. What the user typed stays as typed.
 
 The app starts with four sample items. The data is gone when the app closes.
@@ -23,6 +23,7 @@ The app starts with four sample items. The data is gone when the app closes.
 5. Rotate: the typed text and the open dialog stay.
 6. Delete every item: the list shows a message.
 7. Dark mode, Hebrew, font size 200% and a 320 dp phone: everything is readable and nothing is cut.
+8. Type in a form in landscape: the field stays visible above the keyboard.
 
 ## Out of scope
 Camera, gallery, login, network, a real database, search, a menu.

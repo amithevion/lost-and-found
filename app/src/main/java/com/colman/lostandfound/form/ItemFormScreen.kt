@@ -1,5 +1,6 @@
 package com.colman.lostandfound.form
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -44,22 +45,29 @@ fun ItemFormScreen(
     var form by rememberSaveable { mutableStateOf(initialForm) }
     var errors by rememberSaveable { mutableStateOf(FormErrors()) }
 
-    ScreenScaffold(title = title, modifier = modifier, onUp = onCancel) {
+    // imePadding is on the whole screen, so no space for the navigation bar is left above the
+    // keyboard. The background is what shows beside the keyboard in landscape.
+    ScreenScaffold(
+        title = title,
+        modifier = modifier
+            .background(MaterialTheme.colorScheme.background)
+            .imePadding(),
+        onUp = onCancel,
+    ) {
+        // SpaceBetween keeps the buttons at the bottom. When there is no room, as in landscape with
+        // the keyboard open, they scroll with the fields and leave the room to the typed field.
         Column(
             modifier = Modifier
                 .widthIn(max = ContentMaxWidth)
                 .fillMaxSize()
-                .imePadding(),
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.SpaceBetween,
         ) {
-            // weight(1f) gives the fields all the height that is left, so the buttons stay at the bottom.
             ItemFormFields(
                 form = form,
                 errors = errors,
                 onFormChange = { form = it },
-                modifier = Modifier
-                    .weight(1f)
-                    .verticalScroll(rememberScrollState())
-                    .padding(MaterialTheme.spacing.l),
+                modifier = Modifier.padding(MaterialTheme.spacing.l),
             )
             Row(
                 modifier = Modifier.fillMaxWidth().padding(MaterialTheme.spacing.s),
