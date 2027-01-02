@@ -10,7 +10,7 @@ An item has a title, an id, a contact phone, a location and a returned status.
 2. **New item:** a form with all the fields. Every item uses the same static picture.
 3. **Item details:** all the fields of the selected item, and an Edit button.
 4. **Edit item:** change any field, including the id, or delete the item after a confirmation.
-5. **Look:** the four screens follow the wireframe in the assignment. Its menu dots are left out, because the app has no menu.
+5. **Look:** the four screens follow the wireframe in the assignment. Its menu dots are left out, because the app has no menu, and the list has no back arrow, because it is the first screen.
 6. **Languages:** English and Hebrew. What the user typed stays as typed.
 
 The app starts with four sample items. The data is gone when the app closes.

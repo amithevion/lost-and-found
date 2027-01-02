@@ -38,12 +38,10 @@ fun ItemListScreen(
     onItemClick: (String) -> Unit,
     onReturnedChange: (String, Boolean) -> Unit,
     onNewItem: () -> Unit,
-    onUp: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     ScreenScaffold(
         title = stringResource(R.string.list_title),
-        onUp = onUp,
         modifier = modifier,
         floatingActionButton = {
             FloatingActionButton(
@@ -100,7 +98,6 @@ private fun ItemListScreenPreview() {
             onItemClick = {},
             onReturnedChange = { _, _ -> },
             onNewItem = {},
-            onUp = {},
         )
     }
 }
@@ -114,7 +111,6 @@ private fun EmptyItemListScreenPreview() {
             onItemClick = {},
             onReturnedChange = { _, _ -> },
             onNewItem = {},
-            onUp = {},
         )
     }
 }

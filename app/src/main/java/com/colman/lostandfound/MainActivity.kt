@@ -25,7 +25,6 @@ class MainActivity : ComponentActivity() {
                     onItemClick = { id -> openDetails(id) },
                     onReturnedChange = { id, returned -> AppData.store.setReturned(id, returned) },
                     onNewItem = { open(Intent(this, NewItemActivity::class.java)) },
-                    onUp = { finish() },
                 )
             }
         }

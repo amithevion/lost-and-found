@@ -17,13 +17,13 @@ import androidx.compose.ui.res.stringResource
 import com.colman.lostandfound.R
 import com.colman.lostandfound.ui.theme.LostAndFoundTheme
 
-/** The frame of every screen: a top bar, a back arrow and centred content. */
+/** The frame of every screen: a top bar and centred content. Without [onUp] there is no back arrow. */
 @OptIn(ExperimentalMaterial3Api::class) // TopAppBar
 @Composable
 fun ScreenScaffold(
     title: String,
-    onUp: () -> Unit,
     modifier: Modifier = Modifier,
+    onUp: (() -> Unit)? = null,
     floatingActionButton: @Composable () -> Unit = {},
     content: @Composable () -> Unit,
 ) {
@@ -33,11 +33,13 @@ fun ScreenScaffold(
             TopAppBar(
                 title = { Text(title) },
                 navigationIcon = {
-                    IconButton(onClick = onUp) {
-                        Icon(
-                            painterResource(R.drawable.ic_arrow_back),
-                            contentDescription = stringResource(R.string.action_back),
-                        )
+                    if (onUp != null) {
+                        IconButton(onClick = onUp) {
+                            Icon(
+                                painterResource(R.drawable.ic_arrow_back),
+                                contentDescription = stringResource(R.string.action_back),
+                            )
+                        }
                     }
                 },
             )
