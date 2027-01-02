@@ -35,7 +35,7 @@ Versions only in gradle/libs.versions.toml. Build after every version change.
 
 ## State rules
 - Say how long each value must live. Typed, picked or opened: rememberSaveable.
-- rememberSaveable holds only types a Bundle can hold: String, Boolean, Serializable.
+- rememberSaveable holds ids, never items. Only types a Bundle can hold: numbers, strings, enums, Parcelable, Serializable.
 - Lazy lists have key = { it.id }.
 
 ## Never
