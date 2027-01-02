@@ -14,7 +14,7 @@
     <string name="error_required">This field is required</string>
     <string name="error_id_taken">Another item already has this id</string>
     <string name="error_phone">Enter a phone number, like 054-1234567</string>
-    <string name="error_not_saved">Not saved. Check the id and try again.</string>
+    <string name="error_not_saved">Not saved. Please try again.</string>
     <string name="list_title">Items List</string>
     <string name="list_empty">No items yet. Tap + to report one.</string>
     <string name="new_title">New Item</string>
